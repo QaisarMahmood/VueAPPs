@@ -1,0 +1,9 @@
+Steps to create VUE App are:
+1. installation NodeJs 
+  - Download the macOS/Window .pkg from nodejs.org (choose the LTS version) and run it.
+  - Verify the installation of nodejs using this command 'node -v'
+2. More verify the installation of npm using this command 'npm -v'
+3. Create App of Vue 
+  - using this command 'npm create vue@latest' and follow the comming instructions
+4. Run the App 
+  - using these commands 'cd your-created-app' then 'npm install' and last to run app use 'npm run dev'
