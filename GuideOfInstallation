@@ -5,6 +5,6 @@ Steps to create VUE App are:
 2. More verify the installation of npm using this command 'npm -v'
 3. Create App of Vue 
   - using this command 'npm create vue@latest' and follow the comming instructions it will be created over Vite. 
-  If you want to create on CLI then command 'vue create @vue/cli'. 
+  If you want to create on CLI then command 'vue create project-name'. 
 4. Run the App 
   - using these commands 'cd your-created-app' then 'npm install' and last to run app use 'npm run dev'
