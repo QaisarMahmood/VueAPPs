@@ -632,4 +632,209 @@ h1 {
   clip: rect(0, 0, 0, 0);
   border: 0;
 }
+
+@media (max-width: 900px) {
+  .app {
+    max-width: 760px;
+  }
+
+  .layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .note-list {
+    max-height: 62vh;
+  }
+
+  .editor {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 680px) {
+  body {
+    min-height: 100dvh;
+  }
+
+  .app {
+    min-height: 100dvh;
+    padding:
+      max(16px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right))
+      max(20px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+
+  .top {
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 11vw, 42px);
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sidebar,
+  .editor,
+  .dialog {
+    border-radius: 14px;
+  }
+
+  .sidebar {
+    padding: 10px;
+  }
+
+  .search input {
+    min-height: 44px;
+  }
+
+  .note-list {
+    max-height: 220px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .note-list li {
+    min-width: 0;
+  }
+
+  .note-card {
+    min-height: 118px;
+  }
+
+  .editor {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .editor-form {
+    gap: 12px;
+  }
+
+  .editor-form input {
+    min-height: 44px;
+    font-size: 18px;
+  }
+
+  .editor-form textarea {
+    min-height: min(38dvh, 280px);
+    font-size: 16px;
+  }
+
+  .editor-form .color-picker {
+    height: 44px;
+  }
+
+  .editor-form .color-option {
+    width: 22px;
+    height: 22px;
+  }
+
+  .editor-form .color-option input {
+    width: 18px;
+    height: 18px;
+  }
+
+  .primary,
+  .danger,
+  .ghost,
+  .pin-button {
+    min-height: 44px;
+  }
+
+  .placeholder {
+    min-height: 300px;
+  }
+
+  .placeholder h2 {
+    font-size: clamp(24px, 8vw, 32px);
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .actions button {
+    flex: 1 1 120px;
+  }
+}
+
+@media (max-width: 420px) {
+  .top {
+    gap: 10px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+  }
+
+  .top .primary {
+    padding-inline: 12px;
+  }
+
+  .note-list {
+    grid-template-columns: 1fr;
+    max-height: 190px;
+  }
+
+  .note-card {
+    min-height: 100px;
+  }
+
+  .editor-form .color-picker {
+    gap: 12px;
+  }
+
+  .editor-form .color-label {
+    margin-right: 0;
+  }
+
+  .dialog-backdrop {
+    align-items: end;
+  }
+
+  .dialog {
+    width: 100%;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .app {
+    padding-top: 12px;
+  }
+
+  .top {
+    margin-bottom: 12px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(220px, 35%) minmax(0, 1fr);
+  }
+
+  .note-list {
+    max-height: calc(100dvh - 180px);
+  }
+
+  .editor {
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+
+  .editor-form textarea {
+    min-height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
 </style>
