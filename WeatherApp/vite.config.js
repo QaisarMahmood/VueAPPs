@@ -7,6 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/VueAPPs/WeatherApp/',
   plugins: [
     vue(),
     vueDevTools(),
@@ -19,11 +20,11 @@ export default defineConfig({
         theme_color: '#17233b',
         background_color: '#f5f8fc',
         display: 'standalone',
-        start_url: '/',
-        scope: '/',
+        start_url: './',
+        scope: './',
         icons: [
           {
-            src: '/pwa-icon.svg',
+            src: 'pwa-icon.svg',
             sizes: 'any',
             type: 'image/svg+xml',
             purpose: 'any maskable',
