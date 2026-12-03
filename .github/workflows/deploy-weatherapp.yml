@@ -43,10 +43,16 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p pages
+          cp -R dist pages/WeatherApp
+          printf '%s\n' '<!doctype html><meta http-equiv="refresh" content="0; url=./WeatherApp/"><title>Weatherly</title>' > pages/index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: WeatherApp/dist
+          path: pages
 
   deploy:
     environment:
