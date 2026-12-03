@@ -1,9 +1,8 @@
-name: Deploy NotesApp to GitHub Pages
+name: Deploy VueApps to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,28 +18,40 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: NotesApp/package-lock.json
 
-      - name: Install dependencies
+      - name: Build NotesApp
         working-directory: NotesApp
-        run: npm ci
+        run: |
+          npm ci
+          npm run build
 
-      - name: Build
-        working-directory: NotesApp
-        run: npm run build
+      - name: Build WeatherApp
+        working-directory: WeatherApp
+        run: |
+          npm ci
+          npm run build
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p pages
+          cp -R NotesApp/dist/. pages/
+          mkdir -p pages/WeatherApp
+          cp -R WeatherApp/dist/. pages/WeatherApp/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: NotesApp/dist
+          path: pages
 
   deploy:
     environment:
