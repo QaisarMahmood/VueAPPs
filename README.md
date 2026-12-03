@@ -10,5 +10,5 @@ Follow the instructions given in GuideOfInstallation file.
 <img width="800" height="760" alt="image" src="https://github.com/user-attachments/assets/36b028ec-9bb5-41c0-846c-e379fd2e32d1" />
 <img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/6737ed6c-c812-4767-96a3-0a0ac53e72ef" />
 
-3. WeatherApp is fantastic PWA app which one is working for your current location and notify when chance of rain and storm greater than 50%
-   <img width="1350" height="825" alt="image" src="https://github.com/user-attachments/assets/4b7298f6-6623-4da7-8367-6130506eb7fe" />
+3. WeatherApp is fantastic PWA app which one is working for your current location, notify when chance of rain and storm greater than 50% and forecast of next 14 days.
+<img width="1350" height="825" alt="image" src="https://github.com/user-attachments/assets/4b7298f6-6623-4da7-8367-6130506eb7fe" />
