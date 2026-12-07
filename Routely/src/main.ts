@@ -18,9 +18,9 @@ const redirect = sessionStorage.getItem('routely.redirect')
 if (redirect) {
   sessionStorage.removeItem('routely.redirect')
   const target = new URL(redirect)
-  const base = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`
+  const base = '/VueAPPs/Routely/'
   const routePath = target.pathname.startsWith(base)
-    ? `/${target.pathname.slice(base.length)}${target.search}${target.hash}`
-    : `${target.pathname}${target.search}${target.hash}`
+    ? `${base}${target.pathname.slice(base.length)}${target.search}${target.hash}`
+    : `${base}${target.pathname}${target.search}${target.hash}`
   history.replaceState(null, '', routePath)
 }

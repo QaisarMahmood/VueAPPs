@@ -7,7 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: './',
+  base: '/VueAPPs/Routely/',
   plugins: [
     vue(),
     vueDevTools(),
@@ -21,16 +21,16 @@ export default defineConfig({
         theme_color: '#7559ec',
         background_color: '#f7f8fa',
         display: 'standalone',
-        start_url: './',
-        scope: './',
+        start_url: '/VueAPPs/Routely/',
+        scope: '/VueAPPs/Routely/',
         icons: [
-          { src: './routely-icon-192.svg', sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-          { src: './routely-icon-512.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'any' },
-          { src: './routely-icon-maskable-512.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'maskable' },
+          { src: '/VueAPPs/Routely/routely-icon-192.svg', sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+          { src: '/VueAPPs/Routely/routely-icon-512.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'any' },
+          { src: '/VueAPPs/Routely/routely-icon-maskable-512.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'maskable' },
         ],
       },
       workbox: {
-        navigateFallback: './index.html',
+        navigateFallback: '/VueAPPs/Routely/index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}'],
         runtimeCaching: [
           {
