@@ -32,6 +32,16 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build Routely
+        working-directory: Routely
+        env:
+          VITE_TOMTOM_KEY: ${{ secrets.VITE_TOMTOM_KEY }}
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          npm run build
+
       - name: Build WeatherApp
         working-directory: WeatherApp
         run: |
@@ -44,6 +54,8 @@ jobs:
           cp -R NotesApp/dist/. pages/
           mkdir -p pages/WeatherApp
           cp -R WeatherApp/dist/. pages/WeatherApp/
+          mkdir -p pages/Routely
+          cp -R Routely/dist/. pages/Routely/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

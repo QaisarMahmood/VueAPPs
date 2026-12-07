@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Routely</title>
+  </head>
+  <body>
+    <script>
+      const path = location.pathname;
+      const segments = path.split('/').filter(Boolean);
+      const base = segments.length > 1 ? `/${segments[0]}/` : '/';
+      sessionStorage.setItem('routely.redirect', location.href);
+      location.replace(base);
+    </script>
+  </body>
+</html>
